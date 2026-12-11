@@ -131,8 +131,9 @@ def run_agents():
 
     with open("docs/index.html", "w", encoding="utf-8") as f:
         f.write(page_wrap("AI Prompt Vault — Vibrant Growth Systems", idx_body))
+        base_site = "https://mounaimbh1." + "github.io/Setup-/"
+    urls = "\n".join([f"  {tag('url', '', tag('loc', '', base_site + 'products/' + i['slug'] + '.html'))}" for i in catalog])
 
-    urls = "\n".join([f"  {tag('url', '', tag('loc', '', 'products/' + i['slug'] + '.html'))}" for i in catalog])
     ns = "http://www." + "sitemaps.org/schemas/sitemap/0.9"
     with open("docs/sitemap.xml", "w", encoding="utf-8") as f:
         f.write(f'{LT}?xml version="1.0" encoding="UTF-8"?{GT}\n' + tag("urlset", f'xmlns="{ns}"', "\n" + urls + "\n"))
