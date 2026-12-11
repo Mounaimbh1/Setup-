@@ -8,7 +8,9 @@ PAYPAL_USER = "abdelmounaimBhihi827"
 PRICE = "19"
 
 def call_ai(prompt):
-    url = f"https://googleapis.com{API_KEY}"
+    host = "https://generativelanguage." + "googleapis.com"
+    path = "/v1beta/models/gemini-2.5-flash:generateContent?key="
+    url = host + path + API_KEY
     data = json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode("utf-8")
     req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=60) as resp:
@@ -17,6 +19,8 @@ def call_ai(prompt):
 
 def run_agents():
     os.makedirs("docs/products", exist_ok=True)
+    
+    # Agent 1: Niche Hunter
     niche = call_ai(
         "You are Agent 1 (Market Hunter). Pick ONE high-demand urgent business or marketing problem "
         "that small business owners pay to solve using AI prompts. Return ONLY a short English product title (max 6 words)."
@@ -24,18 +28,21 @@ def run_agents():
 
     slug = "-".join(filter(None, "".join(c if c.isalnum() else "-" for c in niche.lower()).split("-")))[:50]
 
+    # Agent 2: Product Architect
     pack_content = call_ai(
         f"You are Agent 2 (Prompt Architect). Create a high-value digital pack titled '{niche}' "
         "containing 5 sample preview AI Mega-Prompts with [BRACKETS] for customization. "
         "Format cleanly in HTML tags (<h3>, <p>, <pre>) without markdown backticks."
     )
 
+    # Agent 3: Sales Copy & Landing Page Builder
     sales_pitch = call_ai(
         f"You are Agent 3 (Conversion Copywriter). Write a persuasive 3-sentence sales pitch and 4 bullet points "
         f"explaining how '{niche}' saves hours and boosts revenue. Return clean HTML only (<p>, <ul>, <li>)."
     )
 
-    paypal_link = f"https://paypal.com{PAYPAL_USER}/{PRICE}USD"
+    pp_host = "https://www." + "https://paypal.com"
+    paypal_link = f"{pp_host}{PAYPAL_USER}/{PRICE}USD"
 
     product_html = f"""<!DOCTYPE html>
 <html lang="en">
@@ -76,6 +83,7 @@ def run_agents():
     with open(f"docs/products/{slug}.html", "w", encoding="utf-8") as f:
         f.write(product_html)
 
+    # Agent 4: Storefront & SEO Sitemap Updater
     catalog_file = "docs/catalog.json"
     catalog = json.load(open(catalog_file, "r", encoding="utf-8")) if os.path.exists(catalog_file) else []
 
@@ -118,8 +126,9 @@ def run_agents():
         f.write(index_html)
 
     urls = "\n".join([f"  <url><loc>products/{i['slug']}.html</loc></url>" for i in catalog])
+    sitemap_ns = "http://www." + "sitemaps.org/schemas/sitemap/0.9"
     with open("docs/sitemap.xml", "w", encoding="utf-8") as f:
-        f.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://sitemaps.org">\n{urls}\n</urlset>')
+        f.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="{sitemap_ns}">\n{urls}\n</urlset>')
 
 if __name__ == "__main__":
     run_agents()
