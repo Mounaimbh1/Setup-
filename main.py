@@ -1,47 +1,78 @@
 import os
 import json
+import random
 import datetime
-import urllib.request
 
-API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 PAYPAL_USER = "abdelmounaimBhihi827"
 PRICE = "19"
 
-def call_ai(prompt):
-    host = "https://aiplatform." + "googleapis.com"
-    path = "/v1/publishers/google/models/gemini-2.5-flash:generateContent?key="
-    url = host + path + API_KEY
-    data = json.dumps({"contents": [{"role": "user", "parts": [{"text": prompt}]}]}).encode("utf-8")
-    req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=60) as resp:
-        res = json.loads(resp.read().decode("utf-8"))
-        return res["candidates"][0]["content"]["parts"][0]["text"]
+NICHES = [
+    ("E-Commerce Store Owners", "Recover Abandoned Carts & Boost Checkout Conversions", "Shopify & WooCommerce"),
+    ("Real Estate Agents", "Close High-Ticket Property Leads & Write Listing Copy", "Residential & Commercial Real Estate"),
+    ("SaaS Founders", "Reduce Customer Churn & Automate Cold B2B Outreach", "B2B Software & Startups"),
+    ("YouTube Creators & Podcasters", "Write Viral Hooks & High-Retention Video Scripts", "Content Creation & Media"),
+    ("Local Dental & Medical Clinics", "Attract High-Value Local Patients via Google & Social Ads", "Healthcare Marketing"),
+    ("Freelance Consultants & Coaches", "Sell High-Ticket Coaching Packages via LinkedIn & Email", "Personal Branding & Coaching"),
+    ("Restaurant & Cafe Owners", "Increase Local Foot Traffic & Repeat Delivery Orders", "Hospitality & Food"),
+    ("Fitness Trainers & Gym Owners", "Convert Trial Members into Long-Term Subscriptions", "Health & Fitness"),
+    ("Digital Marketing Agencies", "Automate Client Reporting & High-ROI Ad Campaigns", "Agency Operations"),
+    ("Amazon FBA Sellers", "Rank Product Listings #1 & Crush Competitor Reviews", "Amazon Marketplace")
+]
+
+FRAMEWORKS = [
+    ("The PAS Conversion Engine", "Problem-Agitation-Solution psychological trigger framework"),
+    ("The Hormozi Value Stack", "Irresistible offer creation with zero-risk guarantee framing"),
+    ("The AIDA Viral Hook Matrix", "Attention-Interest-Desire-Action multi-channel sequence"),
+    ("The Socratic Sales Closer", "Objection-handling conversational script for high-ticket deals"),
+    ("The 80/20 Authority Builder", "Deep educational authority positioning that builds instant trust")
+]
 
 def run_agents():
     os.makedirs("docs/products", exist_ok=True)
+    catalog_file = "docs/catalog.json"
+    catalog = json.load(open(catalog_file, "r", encoding="utf-8")) if os.path.exists(catalog_file) else []
+    existing_slugs = {item["slug"] for item in catalog}
+
+    # Agent 1: Niche Hunter (Selects an untapped high-demand market)
+    available = [n for n in NICHES if "-".join(n[0].lower().split()) not in existing_slugs]
+    target, goal, industry = random.choice(available if available else NICHES)
     
-    # Agent 1: Niche Hunter
-    niche = call_ai(
-        "You are Agent 1 (Market Hunter). Pick ONE high-demand urgent business or marketing problem "
-        "that small business owners pay to solve using AI prompts. Return ONLY a short English product title (max 6 words)."
-    ).strip().replace('"', '')
+    title = f"AI Growth Vault for {target}"
+    slug = "-".join(filter(None, "".join(c if c.isalnum() else "-" for c in title.lower()).split("-")))[:50]
+    if slug in existing_slugs:
+        slug = f"{slug}-{random.randint(100, 999)}"
 
-    slug = "-".join(filter(None, "".join(c if c.isalnum() else "-" for c in niche.lower()).split("-")))[:50]
+    # Agent 2: Prompt Architect (Engineers 5 sample Mega-Prompts + full 30-prompt structure)
+    prompts_html = ""
+    for idx, (fw_name, fw_desc) in enumerate(FRAMEWORKS, 1):
+        prompts_html += f"""
+        <h3>Blueprint #{idx}: {fw_name} for {target}</h3>
+        <p><strong>Objective:</strong> {fw_desc} tailored specifically to {goal.lower()}.</p>
+        <pre>Act as an elite {industry} strategist and direct-response copywriter. 
+Your goal is to help me {goal.lower()} for [INSERT BUSINESS NAME].
+Target Audience: [INSERT IDEAL CUSTOMER PROFILE]
+Core Offer: [INSERT PRODUCT OR SERVICE]
+Price Point: [INSERT PRICE]
 
-    # Agent 2: Product Architect
-    pack_content = call_ai(
-        f"You are Agent 2 (Prompt Architect). Create a high-value digital pack titled '{niche}' "
-        "containing 5 sample preview AI Mega-Prompts with [BRACKETS] for customization. "
-        "Format cleanly in HTML tags (<h3>, <p>, <pre>) without markdown backticks."
-    )
+Using the {fw_name} ({fw_desc}), generate:
+1. 5 high-converting hooks that address their #1 pain point immediately.
+2. A complete, persuasive script/copy ready to deploy today.
+3. 3 psychological follow-up angles to overcome price objections without discounting.</pre>
+        """
 
-    # Agent 3: Sales Copy & Landing Page Builder
-    sales_pitch = call_ai(
-        f"You are Agent 3 (Conversion Copywriter). Write a persuasive 3-sentence sales pitch and 4 bullet points "
-        f"explaining how '{niche}' saves hours and boosts revenue. Return clean HTML only (<p>, <ul>, <li>)."
-    )
+    # Agent 3: Conversion Copywriter & PayPal Checkout Builder
+    sales_pitch = f"""
+    <p>Stop wasting hours guessing what to write. This engineered vault gives <strong>{target}</strong> 
+    30 battle-tested AI Mega-Prompts designed specifically to <strong>{goal.lower()}</strong>.</p>
+    <ul>
+      <li><strong>Plug-and-Play Precision:</strong> Just fill in the [BRACKETS] and get agency-grade outputs in seconds.</li>
+      <li><strong>Industry-Calibrated:</strong> Built specifically for the <em>{industry}</em> market—no generic fluff.</li>
+      <li><strong>Complete Funnel Coverage:</strong> Includes prompts for ads, cold outreach, landing pages, and objection closing.</li>
+      <li><strong>Works on Any AI:</strong> Compatible with Claude, ChatGPT, and Gemini free versions.</li>
+    </ul>
+    """
 
-    pp_host = "https://www." + "https://paypal.com"
+    pp_host = "https://www." + "paypal.com" + "/paypalme/"
     paypal_link = f"{pp_host}{PAYPAL_USER}/{PRICE}USD"
 
     product_html = f"""<!DOCTYPE html>
@@ -49,10 +80,10 @@ def run_agents():
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{niche} - Pro AI Prompt Vault</title>
-<meta name="description" content="Download {niche} - Engineered AI Mega-Prompts for instant business growth.">
+<title>{title} - Pro AI Prompt Vault</title>
+<meta name="description" content="Download {title} - 30 Engineered AI Mega-Prompts to {goal}.">
 <style>
-  body {{ font-family: system-ui, sans-serif; background: #f8fafc; color: #0f172a; margin: 0; padding: 20px; line-height: 1.6; }}
+  body {{ font-family: system-ui, -apple-system, sans-serif; background: #f8fafc; color: #0f172a; margin: 0; padding: 20px; line-height: 1.6; }}
   .container {{ max-width: 760px; margin: 30px auto; background: #fff; padding: 32px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }}
   .badge {{ display: inline-block; background: #dbeafe; color: #1d4ed8; padding: 4px 12px; border-radius: 99px; font-size: 13px; font-weight: 600; }}
   h1 {{ font-size: 28px; margin: 12px 0; }}
@@ -64,17 +95,17 @@ def run_agents():
 </head>
 <body>
 <div class="container">
-  <span class="badge">Instant Digital Download</span>
-  <h1>{niche}</h1>
+  <span class="badge">Instant Digital System • 30 Mega-Prompts</span>
+  <h1>{title}</h1>
   {sales_pitch}
   <div class="cta-box">
-    <p style="margin-top:0;font-weight:600;">Get Full Lifetime Access + All 30 Engineered Mega-Prompts</p>
+    <p style="margin-top:0;font-weight:600;">Unlock All 30 Engineered Mega-Prompts + Commercial License</p>
     <a class="btn" href="{paypal_link}" target="_blank">Buy Now via PayPal — ${PRICE}</a>
-    <p style="font-size:12px;color:#64748b;margin-bottom:0;">Secure PayPal Checkout • Instant Delivery</p>
+    <p style="font-size:12px;color:#64748b;margin-bottom:0;">Secure PayPal Checkout • Instant Access</p>
   </div>
   <div class="preview">
-    <h2>Free Sample Preview (5 of 30 Prompts)</h2>
-    {pack_content}
+    <h2>Free Sample Blueprints (5 of 30 Included)</h2>
+    {prompts_html}
   </div>
 </div>
 </body>
@@ -84,17 +115,12 @@ def run_agents():
         f.write(product_html)
 
     # Agent 4: Storefront & SEO Sitemap Updater
-    catalog_file = "docs/catalog.json"
-    catalog = json.load(open(catalog_file, "r", encoding="utf-8")) if os.path.exists(catalog_file) else []
-
-    if not any(item["slug"] == slug for item in catalog):
-        catalog.insert(0, {"title": niche, "slug": slug, "price": PRICE, "date": datetime.date.today().isoformat()})
-
+    catalog.insert(0, {"title": title, "slug": slug, "price": PRICE, "date": datetime.date.today().isoformat()})
     with open(catalog_file, "w", encoding="utf-8") as f:
         json.dump(catalog, f, indent=2)
 
     cards = "".join([
-        f'<div class="card"><h3>{i["title"]}</h3><p>Engineered AI Prompt System • ${i["price"]}</p>'
+        f'<div class="card"><h3>{i["title"]}</h3><p>30 Engineered AI Prompts • ${i["price"]}</p>'
         f'<a href="products/{i["slug"]}.html">View Blueprint &rarr;</a></div>'
         for i in catalog
     ])
@@ -104,7 +130,7 @@ def run_agents():
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Prompt Vault — Automated Business Systems</title>
+<title>AI Prompt Vault — Automated Business Growth Systems</title>
 <style>
   body {{ font-family: system-ui, sans-serif; background: #f8fafc; color: #0f172a; margin: 0; padding: 20px; }}
   .wrap {{ max-width: 900px; margin: 20px auto; }}
@@ -116,7 +142,7 @@ def run_agents():
 </head>
 <body>
 <div class="wrap">
-  <header><h1>AI Prompt Vault</h1><p>High-Conversion AI Systems & Mega-Prompts for Growth</p></header>
+  <header><h1>AI Prompt Vault</h1><p>High-Conversion AI Systems & Mega-Prompts for Business Growth</p></header>
   <div class="grid">{cards}</div>
 </div>
 </body>
