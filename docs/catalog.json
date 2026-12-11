@@ -1,44 +1,73 @@
 [
   {
+    "title": "AI Growth Vault for Fitness Trainers & Gyms",
+    "slug": "ai-growth-vault-for-fitness-trainers-gyms",
+    "target": "Fitness Trainers & Gyms",
+    "goal": "Convert Trial Members into Long-Term Plans",
+    "industry": "Fitness",
+    "c1": "#16a34a",
+    "c2": "#84cc16",
+    "ic": "M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z",
+    "price": "19"
+  },
+  {
     "title": "AI Growth Vault for Fitness Trainers & Gym Owners",
     "slug": "ai-growth-vault-for-fitness-trainers-gym-owners",
     "price": "19",
-    "date": "2026-12-11"
+    "date": "2026-12-11",
+    "target": "Business",
+    "goal": "Scale Sales",
+    "industry": "Business",
+    "c1": "#2563eb",
+    "c2": "#06b6d4",
+    "ic": "M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.29 2.29c-.63.63-.18 1.71.71 1.71H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"
   },
   {
     "title": "AI Growth Vault for Amazon FBA Sellers",
     "slug": "ai-growth-vault-for-amazon-fba-sellers",
     "price": "19",
-    "date": "2026-12-11"
+    "date": "2026-12-11",
+    "target": "Amazon FBA Sellers",
+    "goal": "Rank Product Listings #1 & Beat Competitors",
+    "industry": "Amazon FBA",
+    "c1": "#0d9488",
+    "c2": "#2dd4bf",
+    "ic": "M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"
   },
   {
     "title": "AI Growth Vault for YouTube Creators & Podcasters",
     "slug": "ai-growth-vault-for-youtube-creators-podcasters-745",
     "price": "19",
-    "date": "2026-12-11"
+    "date": "2026-12-11",
+    "target": "YouTube Creators & Podcasters",
+    "goal": "Write Viral Hooks & High-Retention Scripts",
+    "industry": "Creator Media",
+    "c1": "#dc2626",
+    "c2": "#f97316",
+    "ic": "M15 10l4.55-2.28A1 1 0 0121 8.62v6.76a1 1 0 01-1.45.9L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"
   },
   {
     "title": "AI Growth Vault for SaaS Founders",
     "slug": "ai-growth-vault-for-saas-founders",
     "price": "19",
-    "date": "2026-12-11"
+    "date": "2026-12-11",
+    "target": "SaaS Founders",
+    "goal": "Reduce Churn & Automate Cold B2B Outreach",
+    "industry": "B2B SaaS",
+    "c1": "#7c3aed",
+    "c2": "#ec4899",
+    "ic": "M13 10V3L4 14h7v7l9-11h-7z"
   },
   {
     "title": "AI Growth Vault for Real Estate Agents",
     "slug": "ai-growth-vault-for-real-estate-agents-173",
     "price": "19",
-    "date": "2026-12-11"
-  },
-  {
-    "title": "AI Growth Vault for Real Estate Agents",
-    "slug": "ai-growth-vault-for-real-estate-agents",
-    "price": "19",
-    "date": "2026-12-11"
-  },
-  {
-    "title": "AI Growth Vault for YouTube Creators & Podcasters",
-    "slug": "ai-growth-vault-for-youtube-creators-podcasters",
-    "price": "19",
-    "date": "2026-12-11"
+    "date": "2026-12-11",
+    "target": "Real Estate Agents",
+    "goal": "Close High-Ticket Property Leads & Listings",
+    "industry": "Real Estate",
+    "c1": "#059669",
+    "c2": "#10b981",
+    "ic": "M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"
   }
 ]
